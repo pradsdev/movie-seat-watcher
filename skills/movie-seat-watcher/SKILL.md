@@ -1,6 +1,6 @@
 ---
 name: movie-seat-watcher
-description: "Use when checking movie seats via District MCP."
+description: "Use when finding movie seats in India via District MCP."
 version: 1.0.0
 license: MIT
 metadata:
@@ -9,7 +9,11 @@ metadata:
     category: productivity
 ---
 
-# Movie Seat Watcher
+# Seat Scout (India)
+
+Movie seat finder for Hermes + District. Public-facing name: Seat Scout; installation identifier: `movie-seat-watcher` (unchanged for compatibility).
+
+**India only:** District currently operates in India. This skill covers cinemas in India available through District, not worldwide listings. City, cinema, and read-only seat-map coverage depend on the connected service.
 
 ## When to Use
 Use for one-time movie showtime and exact-seat checks, or explicitly requested finite monitoring, through a connected official District MCP. This is an agent instruction skill, not a standalone app or booking service. The user books manually.

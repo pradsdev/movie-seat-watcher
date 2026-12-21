@@ -1,6 +1,8 @@
-# Set up Movie Seat Watcher
+# Set up Seat Scout (India)
 
 This guide is for a personal Hermes installation. Installing the skill adds instructions, not a District account, integration server, scheduler, or notification service.
+
+**India only:** District currently operates in India. Use this skill for cinemas in India covered by District; availability of individual cities, cinemas, and read-only seat maps varies. The installation identifier remains `movie-seat-watcher` even though the public-facing name is Seat Scout.
 
 ## 1. Check supported District access
 

@@ -1,10 +1,14 @@
-# Movie Seat Watcher
+# Seat Scout (India)
+
+**Movie seat finder for Hermes + District.**
 
 **Find the seats you'd actually choose.**
 
 Two seats together. Near the centre. At your favourite cinema. Within budget.
 
 A [Hermes Agent](https://hermes-agent.nousresearch.com/docs) skill that checks movie showtimes and each candidate show's seat map through District MCP, then returns a shortlist around your preferences. You choose the show and book it yourself.
+
+**India only:** District currently operates in India. Seat Scout is for cinemas in India covered by District, not worldwide movie listings; individual city, cinema, and seat-map coverage depends on the connection.
 
 ![Movie Seat Watcher — movie seat checks with Hermes Agent and District MCP](assets/movie-seat-watcher.png)
 
@@ -27,6 +31,8 @@ hermes skills install pradsdev/movie-seat-watcher/skills/movie-seat-watcher
 ```
 
 Review the security scan and confirm. If you've customized a skill with the same name, back it up before replacing it. Installation connects no accounts, starts no monitoring, and books nothing.
+
+Seat Scout is the public-facing name. The repository and installation identifier remain `movie-seat-watcher` so existing links, commands, and installations keep working.
 
 ### Alternative: Skills CLI
 

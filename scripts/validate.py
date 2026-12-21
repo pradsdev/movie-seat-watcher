@@ -10,6 +10,7 @@ EXPECTED = {
     "README.md", "LICENSE", ".gitignore", "scripts/validate.py",
     "skills/movie-seat-watcher/SKILL.md",
     "skills/movie-seat-watcher/examples/bengaluru.md",
+    "assets/movie-seat-watcher.png",
 }
 
 
@@ -63,6 +64,11 @@ def validate(root=ROOT):
     for name, path in files.items():
         if path.is_symlink():
             errors.append(f"Symlink not allowed: {name}")
+            continue
+        # The reviewed README banner is binary, not a text/secret-scan target.
+        if name == "assets/movie-seat-watcher.png":
+            if not path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+                errors.append(f"Invalid PNG signature: {name}")
             continue
         try:
             content = path.read_text(encoding="utf-8")

@@ -1,5 +1,7 @@
 # Movie Seat Watcher
 
+![Find the perfect movie seats with Hermes Agent and District MCP](assets/movie-seat-watcher.png)
+
 ### Find the seats you'd actually choose.
 
 Two seats together. Near the centre. At your favourite cinema. Within budget.

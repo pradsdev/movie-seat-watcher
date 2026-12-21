@@ -54,8 +54,8 @@ After installation, a bounded first request could be:
 
 ```text
 Use movie-seat-watcher to check Interstellar (English) at PVR Vega City
-in Bengaluru tomorrow, Asia/Kolkata. Find 2 adjacent seats near the centre,
-under ₹800 per seat. Use read-only District tools only. If exact seat maps
+in Bengaluru tomorrow, Asia/Kolkata. Find 2 adjacent seats near the centre.
+Use read-only District tools only. If exact seat maps
 aren't available, say so. Check once; don't book or schedule anything.
 ```
 

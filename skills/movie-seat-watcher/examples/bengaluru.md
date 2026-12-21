@@ -10,6 +10,6 @@ These are public cinema names and example District venue identifiers, not the pu
 
 Example setup prompt (fill in the brackets):
 
-> Use movie-seat-watcher for [movie and language] in Bengaluru. Use the three cinemas in the Bengaluru example, after resolving them in District MCP. Check [local dates] in Asia/Kolkata for [party size] adjacent seats. My seat preference is [relative centre tolerance or other rule]. Acceptable formats: [formats or any]. Budget: [limit/currency or no limit]. This is one check only; do not schedule monitoring.
+> Use movie-seat-watcher for [movie and language] in Bengaluru. Use the three cinemas in the Bengaluru example, after resolving them in District MCP. Check [local dates] in Asia/Kolkata for [party size] adjacent seats. My seat preference is [relative centre tolerance or other rule]. Acceptable formats: [formats or any]. This is one check only; do not schedule monitoring.
 
 No party size, centre tolerance, row letters, or ongoing watch cadence is prescribed by this example.

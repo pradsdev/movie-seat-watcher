@@ -1,5 +1,7 @@
 # Seat Scout (India)
 
+> **Seat Scout has a new canonical home:** [pradsdev/skills/movie-seat-watcher](https://github.com/pradsdev/skills/tree/main/movie-seat-watcher). New users should install it with `hermes skills install pradsdev/skills/movie-seat-watcher`. This standalone repository and its existing installation command remain available for compatibility.
+
 **You pick the movie. Seat Scout helps you find your seats.**
 
 The group has finally agreed on a film. Now you're opening show after show, looking for seats together, checking another cinema, and trying to remember which screen had the pair you liked.

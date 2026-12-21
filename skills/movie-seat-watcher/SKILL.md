@@ -15,6 +15,7 @@ metadata:
 Use for one-time movie showtime and exact-seat checks, or explicitly requested finite monitoring, through a connected official District MCP. This is an agent instruction skill, not a standalone app or booking service. The user books manually.
 
 ## Prerequisites and preferences
+- For connection prerequisites and current provider restrictions, read [references/setup.md](references/setup.md) when setup is relevant. District's published OAuth callbacks do not currently list Hermes; do not assume a new direct sign-in is supported or bypass callback restrictions. This guide does not authorize setup, login, or background activity during a seat check.
 - Require an already connected official District MCP with read-only discovery/showtime tools. Seat recommendations additionally require read-only seat-map access for each session. If tools or details are missing, report the limitation; do not invent an endpoint or switch to websites.
 - Ask only for missing movie title/language, city or user-provided coordinates, cinema list, dates, party size, and seat preferences. If dates alone are absent, offer today plus the next two calendar dates in the user's local timezone. Confirm the timezone before computing dates. Never infer location from host timezone.
 - Seat preferences may describe horizontal/vertical centre tolerance, adjacency, accessibility, format or row hints. Ask about optional maximum price and formats only when relevant. No city, venue, party size, row letters, price, or delivery destination is a personal default in this shared skill.

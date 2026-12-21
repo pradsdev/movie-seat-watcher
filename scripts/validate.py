@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/movie-seat-watcher/SKILL.md"
 EXPECTED = {
     "README.md", "LICENSE", ".gitignore", "scripts/validate.py",
+    "scripts/test_validate.py",
+    "skills/movie-seat-watcher/references/setup.md",
     "skills/movie-seat-watcher/SKILL.md",
     "skills/movie-seat-watcher/examples/bengaluru.md",
     "assets/movie-seat-watcher.png",
@@ -42,6 +44,8 @@ def validate(root=ROOT):
     for section in ("When to Use", "Procedure", "Pitfalls", "Verification"):
         if f"## {section}" not in text:
             errors.append(f"Missing section: {section}")
+    readme = root / "README.md"
+    readme_text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
     for safeguard in (
         "Never call `act` or `pay`", "exact `available` status",
         "physical adjacency", "date-by-venue coverage matrix",
@@ -49,9 +53,19 @@ def validate(root=ROOT):
         "Read back every created job", "Do not fire an immediate test",
         "Do not search, extract, or browse", "one-time checks always return",
     ):
-        target = text if safeguard != "one-time checks always return" else (root / "README.md").read_text()
+        target = text if safeguard != "one-time checks always return" else readme_text
         if safeguard.lower() not in target.lower():
             errors.append(f"Missing safeguard: {safeguard}")
+    for detail in (
+        "hermes skills install pradsdev/movie-seat-watcher/skills/movie-seat-watcher",
+        "npx skills add pradsdev/movie-seat-watcher --skill movie-seat-watcher --agent hermes-agent",
+        "skills/movie-seat-watcher/references/setup.md",
+        "OAuth", "personal use/testing", "Instructions, not a sandbox",
+    ):
+        if detail not in readme_text:
+            errors.append(f"Missing onboarding detail: {detail}")
+    if "[references/setup.md](references/setup.md)" not in text:
+        errors.append("Missing installed setup guide reference")
     # Construct patterns so the scanner does not flag its own rule text.
     private_patterns = [
         r"/opt/" + r"data(?:/|\b)", r"/Users/" + r"[A-Za-z0-9_-]+/",

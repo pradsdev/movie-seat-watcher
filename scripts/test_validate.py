@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from validate import EXPECTED, ROOT, validate
+from validate import EXPECTED, MONITORING_CONTROLS, ROOT, validate
 
 
 class PackageValidationTests(unittest.TestCase):
@@ -78,6 +78,41 @@ class PackageValidationTests(unittest.TestCase):
         path = self.root / "README.md"
         path.write_text(path.read_text().replace("--agent hermes-agent", "--agent unknown"))
         self.assert_error("Missing onboarding detail")
+
+    def test_each_missing_monitoring_control_is_detected(self):
+        path = self.root / "skills/movie-seat-watcher/SKILL.md"
+        original = path.read_text(encoding="utf-8")
+        for control in MONITORING_CONTROLS:
+            with self.subTest(control=control):
+                path.write_text(original.replace(control, "[removed]"), encoding="utf-8")
+                self.assert_error(f"Missing monitoring control: {control}")
+        path.write_text(original, encoding="utf-8")
+
+    def test_monitoring_functionality_is_preserved(self):
+        text = (self.root / "skills/movie-seat-watcher/SKILL.md").read_text()
+        for requirement in (
+            "Optional monitoring", "explicit user-provided schedule",
+            "finite run count", "Read back every created job",
+            "Stop at the endpoint or immediately on cancellation",
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, text)
+
+    def test_missing_runtime_disclosures_are_detected(self):
+        for name in ("README.md", "skills/movie-seat-watcher/references/setup.md"):
+            path = self.root / name
+            original = path.read_text(encoding="utf-8")
+            with self.subTest(name=name):
+                path.write_text(original.replace("host-enforced", "[removed]"), encoding="utf-8")
+                self.assert_error(f"Missing monitoring trust-boundary disclosure: {name}")
+            path.write_text(original, encoding="utf-8")
+
+    def test_missing_directory_readme_link(self):
+        path = self.root / "skills/movie-seat-watcher/SKILL.md"
+        path.write_text(path.read_text().replace(
+            "https://github.com/pradsdev/movie-seat-watcher#readme", "https://example.org"
+        ))
+        self.assert_error("Missing full README link")
 
 
 if __name__ == "__main__":

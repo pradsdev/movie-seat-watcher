@@ -85,6 +85,8 @@ Sometimes the show you want isn't listed yet, or the right seats aren't availabl
 
 You choose the check frequency, timezone, end time or duration, and notification destination. Hermes confirms the exact schedule and expected model/MCP usage before starting. Monitoring needs a working scheduler and delivery channel; the skill does not provision them.
 
+Monitoring uses only a preconfigured managed scheduler with host-enforced permissions. Seat Scout must not edit OS cron or services, start background shell processes, install a scheduler, or weaken approvals. Scheduled checks require a restricted read-only toolset, an approved notification destination, and a scheduler-enforced stop. If the host can't enforce those controls, Seat Scout offers a one-time check instead. See the [monitoring security checklist](skills/movie-seat-watcher/references/setup.md#monitoring-security-checklist).
+
 One-time checks always return a result. They never authorize later checks.
 
 Scheduled checks alert only when a new eligible show or a material seat/price change newly matches your criteria. Unchanged results stay quiet; operational failures are reported distinctly. Duplicate alerts are suppressed, and watches stop at the agreed endpoint or on cancellation. No default polling schedule is included.
@@ -96,6 +98,8 @@ Seat Scout uses read-only District data. It never holds seats, books tickets, ma
 The skill never requests passwords or OTPs or starts a login. Connection setup belongs in your client's supported flow, outside a seat check.
 
 **Instructions, not a sandbox:** these rules guide the agent; they are not provider-side permission restrictions. Keep runtime approvals enabled and restrict tools where your client supports it.
+
+The [Snyk audit](https://skills.sh/pradsdev/movie-seat-watcher/movie-seat-watcher/security/snyk) has flagged persistent scheduling as a system-service-change capability (`W013`). This package narrows that capability to approved managed jobs; it doesn't install system services. An external audit may still flag scheduling even with these safeguards. Static package tests check the written rules, not whether a particular host enforces them.
 
 This project is for personal use, not a booking product. It is not affiliated with or endorsed by District or PVR.
 

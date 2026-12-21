@@ -1,104 +1,53 @@
 # Movie Seat Watcher
 
-A shareable [Hermes Agent](https://hermes-agent.nousresearch.com/docs) skill for finding movie showtimes and verifying adjacent seats through an **already connected official District MCP**.
+Find movie showtimes and seats that match your preferences with [Hermes Agent](https://hermes-agent.nousresearch.com/docs) and District MCP.
 
-**Checks only: no holds, bookings, payments, logins, or automatic background monitoring.**
+Tell Hermes what you want to watch, where, and which seats you prefer. It checks the available shows and each show's seat map, then suggests matching seats. You book the tickets yourself.
 
-## What it does
+## What you need
 
-- Checks your selected movie, cinemas, dates, formats, budget, and seat preferences.
-- Verifies exact seats from each show's own map rather than assuming availability from seat counts.
-- Accounts for aisle gaps and actual seat positions when checking adjacency and centre alignment.
-- Reports missing MCP capabilities and incomplete coverage honestly, without scraping websites.
-- Supports optional finite monitoring only after you explicitly approve its schedule and delivery destination.
+- Hermes Agent with a model configured.
+- Your own official District MCP connection with access to showtimes and seat maps.
 
-This is an instruction skill, not a standalone executable, an MCP server, or an official District/PVR product. Seat availability and prices can change before you book manually. Its real seat-checking behavior depends on your model and the data/tools District exposes.
+This is a skill for Hermes, not a standalone app. Installing it doesn't connect your District account or start monitoring.
 
-## Requirements
-
-1. Hermes Agent with skill support and a configured model.
-2. Your own official District MCP connection, exposing read-only movie discovery and showtimes; exact-seat checks also need a read-only session seat map. Availability of these capabilities depends on your connection/region. If the map is unavailable, the skill reports an unknown seat match.
-3. For optional monitoring only: a configured scheduler and delivery channel. Nothing is scheduled by installing the skill.
-
-Use the Hermes connection/setup interface to connect your own District account if needed, separately from this read-only skill. This repository includes no credentials, MCP server URL, account configuration, or guarantees about District access. Never send tokens, passwords, or OTPs in a chat or GitHub issue.
-
-## Install from GitHub
-
-Install the skill from this repository:
+## Install
 
 ```bash
 hermes skills install pradsdev/movie-seat-watcher/skills/movie-seat-watcher
 ```
 
-Review the normal third-party security scan and confirmation. Do not use `--force` to overwrite a personalized skill with the same name; back it up or install into a separate agent you choose.
+Review the security scan and confirm the installation. If you already have a personalized skill with the same name, back it up before replacing it.
 
-Optionally subscribe to the repo as a skill tap:
+## Try it
 
-```bash
-hermes skills tap add pradsdev/movie-seat-watcher
-```
-
-An installable skill lives at [`skills/movie-seat-watcher/SKILL.md`](skills/movie-seat-watcher/SKILL.md). Its referenced [Bengaluru example](skills/movie-seat-watcher/examples/bengaluru.md) is bundled with the skill, so it also works after installation. The repo layout can hold additional skills later.
-
-## Use
-
-Start a new Hermes conversation and send:
+Open a Hermes conversation and send a request like this:
 
 ```text
 /movie-seat-watcher
-Check [movie, language] in [city], at [cinemas], for [local dates]
-in [timezone]. We need [party size] adjacent seats, with [seat preferences].
-Formats: [any or list]. Budget: [none or amount/currency per seat].
-One-time check only. Do not schedule anything.
+Find 2 adjacent seats near the centre for Interstellar (English)
+at PVR Vega City in Bengaluru tomorrow. Use Asia/Kolkata time.
+Keep it under ₹800 per seat. Check once; don't book or schedule anything.
 ```
 
-You can describe centre tolerances or row hints; row letters aren't portable across auditoriums. Leave out optional format/budget limits if you have none. Missing required preferences will be requested. The optional Bengaluru example is not selected automatically.
+Swap in your movie, cinema, date, and budget. Hermes will ask if it needs more details. The title above is just an example, not a claim that a show is currently available.
 
-For monitoring, explicitly provide the cadence, timezone, start/end or finite duration, movie/date scope, and an already configured delivery destination. The agent must calculate and confirm run count/cost exposure and read back the scheduler's records before claiming activation. Monitoring can consume model and MCP credits on every run. Unchanged scheduled runs stay silent; one-time checks always return a result.
+You can choose other cinemas and describe your preferred rows or distance from the centre. There's also an optional [Bengaluru cinema list](skills/movie-seat-watcher/examples/bengaluru.md).
 
-## Publish your own copy
+## How it checks seats
 
-To publish a separate copy under your own account, download the files into a new directory. With [GitHub CLI](https://cli.github.com/) installed and your own Git identity configured, run:
+The skill uses District MCP only. It checks exact seat availability and physical adjacency, including aisle gaps, rather than relying on a show's available-seat count. If the connection can't provide enough detail, it says so instead of guessing or scraping websites.
 
-```bash
-git init -b main
-git add README.md LICENSE .gitignore skills scripts
-git commit -m "Share reusable movie-seat-watcher skill"
-```
+Prices and availability can change. The skill never holds seats, books tickets, makes payments, or requests passwords or OTPs.
 
-Then publish:
+## Optional monitoring
 
-```bash
-gh auth login
-gh auth setup-git
-OWNER="$(gh api user --jq .login)"
-gh repo view "$OWNER/movie-seat-watcher"  # Check for an existing repo first.
-# Continue only if the repo does not exist (not if auth/network failed):
-gh repo create "$OWNER/movie-seat-watcher" --public --source . --remote origin --push   --description "Read-only movie showtime and exact-seat checks for Hermes via District MCP"
-gh repo view "$OWNER/movie-seat-watcher" --json url,visibility,defaultBranchRef
-```
+To watch for new matching shows, explicitly give Hermes a check frequency, timezone, end time, and delivery destination. You'll also need a configured scheduler and notification channel. Hermes confirms the schedule before starting; checks may use model and MCP credits.
 
-If the repo name already exists, stop and choose a different name rather than pushing into it. Do not paste a GitHub token into chat. Configure your preferred Git author identity locally before committing; never put credentials in Git configuration or tracked files.
+One-time checks always return a result. Scheduled checks alert only when a new show or seat/price change meets your criteria.
 
-### Share it
+## Share
 
-Send friends this repository URL and install command:
+Send someone [this repo](https://github.com/pradsdev/movie-seat-watcher) and the install command above. They'll use their own District connection and preferences; your account details and saved watches aren't included.
 
-```text
-https://github.com/pradsdev/movie-seat-watcher
-hermes skills install pradsdev/movie-seat-watcher/skills/movie-seat-watcher
-```
-
-They must connect their own District MCP and provide their own preferences. Your connections, saved seat rules, watches, and delivery destinations are not shared. Publishing a repo does not automatically list it on a marketplace.
-
-## Validate and contribute
-
-```bash
-python3 scripts/validate.py
-```
-
-The dependency-free validator checks package metadata, required safeguards, relative Markdown references, expected file layout, and common private-data patterns. It is a static check, not an exhaustive secret scanner or a live MCP integration test. Before pushing, inspect the staged content and do not add private state, logs, seat-map snapshots tied to accounts, `.env` files, or credentials.
-
-Source workflow: extracted from a personal movie-seat-watcher skill, generalized for reuse. No personal settings or saved watch state are included. Your existing installed skill is not modified by this repo.
-
-Documentation: [Hermes skills, GitHub installs and taps](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills). MIT licensed; see [LICENSE](LICENSE).
+MIT licensed. See [LICENSE](LICENSE). Not affiliated with District or PVR.
